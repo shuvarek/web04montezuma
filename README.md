@@ -5,7 +5,8 @@ Nowy prototyp przeglądarkowej gry w HTML, CSS, JavaScript i SVG. Chłopek jest 
 ## Sterowanie
 
 - `A`/`D` lub strzałki w lewo i w prawo — chodzenie.
-- Na urządzeniach dotykowych dostępne są przyciski kierunku.
+- `Spacja`, `W` lub strzałka w górę — skok.
+- Na urządzeniach dotykowych dostępne są przyciski kierunku i skoku.
 - Kamera przesuwa tło, dzięki czemu Chłopek może przejść przez długi korytarz.
 
 ## Uruchomienie lokalne

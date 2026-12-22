@@ -8,6 +8,8 @@
   const PLAYER_WIDTH = 60;
   const PLAYER_HEIGHT = 84;
   const WALK_SPEED = 240;
+  const GRAVITY = 1800;
+  const JUMP_SPEED = 650;
 
   function clamp(value, min, max) {
     return Math.max(min, Math.min(max, value));
@@ -21,6 +23,7 @@
         w: PLAYER_WIDTH,
         h: PLAYER_HEIGHT,
         facing: 1,
+        vy: 0,
         walkPhase: 0,
         moving: false,
         onGround: true,
@@ -34,6 +37,19 @@
     const deltaTime = input.deltaTime || 1 / 60;
     const direction = (input.right ? 1 : 0) - (input.left ? 1 : 0);
     const player = state.player;
+    if (input.jumpPressed && player.onGround) {
+      player.vy = -JUMP_SPEED;
+      player.onGround = false;
+    }
+    if (!player.onGround) {
+      player.y += player.vy * deltaTime;
+      player.vy += GRAVITY * deltaTime;
+      if (player.y + player.h >= GROUND_Y && player.vy > 0) {
+        player.y = GROUND_Y - player.h;
+        player.vy = 0;
+        player.onGround = true;
+      }
+    }
     player.moving = direction !== 0;
     if (direction !== 0) {
       player.facing = direction;
@@ -53,6 +69,8 @@
     PLAYER_WIDTH,
     PLAYER_HEIGHT,
     WALK_SPEED,
+    GRAVITY,
+    JUMP_SPEED,
     clamp,
     createInitialState,
     update

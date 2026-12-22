@@ -7,6 +7,7 @@
   const playerLayer = document.getElementById('player-layer');
   const distance = document.getElementById('hud-distance');
   const pressed = new Set();
+  const justPressed = new Set();
   const state = engine.createInitialState();
   let lastFrameTime = null;
 
@@ -80,19 +81,24 @@
     for (let x = 240; x < engine.WORLD_WIDTH; x += 480) drawTorch(x);
   }
 
-  const gameCodes = new Set(['ArrowLeft', 'ArrowRight', 'KeyA', 'KeyD']);
+  const gameCodes = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space', 'KeyA', 'KeyD', 'KeyW', 'KeyS']);
   window.addEventListener('keydown', event => {
     if (gameCodes.has(event.code)) event.preventDefault();
+    if (!event.repeat) justPressed.add(event.code);
     pressed.add(event.code);
   });
   window.addEventListener('keyup', event => pressed.delete(event.code));
-  window.addEventListener('blur', () => pressed.clear());
+  window.addEventListener('blur', () => {
+    pressed.clear();
+    justPressed.clear();
+  });
 
   document.querySelectorAll('[data-control]').forEach(button => {
     const control = button.dataset.control;
     const release = () => pressed.delete(control);
     button.addEventListener('pointerdown', event => {
       event.preventDefault();
+      if (!pressed.has(control)) justPressed.add(control);
       pressed.add(control);
     });
     button.addEventListener('pointerup', release);
@@ -106,6 +112,7 @@
     engine.update(state, {
       left: pressed.has('ArrowLeft') || pressed.has('KeyA') || pressed.has('touch-left'),
       right: pressed.has('ArrowRight') || pressed.has('KeyD') || pressed.has('touch-right'),
+      jumpPressed: justPressed.has('Space') || justPressed.has('ArrowUp') || justPressed.has('KeyW') || justPressed.has('touch-jump'),
       deltaTime
     });
     const transform = `translate(${-state.cameraX} 0)`;
@@ -114,6 +121,7 @@
     playerLayer.replaceChildren();
     window.ChlopekRenderer.draw(playerLayer, state.player);
     distance.textContent = `Długość: ${Math.floor(state.player.x / 10)} m`;
+    justPressed.clear();
     requestAnimationFrame(frame);
   }
 

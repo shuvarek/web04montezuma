@@ -69,8 +69,8 @@
     drawLimb(character, -6, -26, pose.armBack, 'M0 0 L0 24', '#33691e', 5);
     element('rect', { x: -9, y: -32, width: 18, height: 34, rx: 5, fill: '#558b2f' }, character);
     element('circle', { cx: 0, cy: -46, r: 11, fill: '#f1c27d' }, character);
-    element('circle', { cx: 1, cy: -47, r: 1.4, fill: '#333333' }, character);
-    element('circle', { cx: 6, cy: -47, r: 1.4, fill: '#333333' }, character);
+    element('circle', { cx: 1, cy: -47, r: 2.2, fill: '#333333' }, character);
+    element('circle', { cx: 6, cy: -47, r: 2.2, fill: '#333333' }, character);
     element('path', { d: 'M-8 -54 L-6 -64 L6 -64 L8 -54 Z', fill: '#d4a017' }, character);
     element('ellipse', { cx: 0, cy: -54, rx: 17, ry: 4, fill: '#e0ac1b' }, character);
     drawLimb(character, 5, 0, pose.legFront, 'M0 0 L0 32 L7 32', '#6d4c41', 6);
