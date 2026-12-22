@@ -206,6 +206,7 @@
     const roomIndex = state.roomIndex;
     const room = rooms[roomIndex];
     const player = state.player;
+    const deltaTime = input.deltaTime || 1 / 60;
 
     tryUnlockDoor(state);
 
@@ -224,7 +225,7 @@
     if (!ladder) player.climbing = false;
     if (ladder && (input.up || input.down)) player.climbing = true;
     player.moving = direction !== 0 || (player.climbing && (input.up || input.down));
-    if (player.moving) player.walkPhase = (player.walkPhase + 0.18) % (Math.PI * 2);
+    if (player.moving) player.walkPhase = (player.walkPhase + deltaTime * 10.8) % (Math.PI * 2);
 
     const previousBottom = player.y + player.h;
     if (player.climbing) {
@@ -282,7 +283,7 @@
     });
 
     state.enemies[roomIndex].forEach(enemy => {
-      enemy.walkPhase = (enemy.walkPhase || 0) + 0.16;
+      enemy.walkPhase = (enemy.walkPhase || 0) + deltaTime * 9.6;
       enemy.x += enemy.speed * enemy.direction;
       if (enemy.x < enemy.minX) {
         enemy.x = enemy.minX;

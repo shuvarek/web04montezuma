@@ -15,3 +15,9 @@ test('silnik aktualizuje fazę animacji przeciwnika', () => {
   engine.updateGame(state, {});
   assert.equal(state.enemies[0][0].walkPhase, 0.16);
 });
+
+test('fazę animacji strażnika można odnieść do czasu', () => {
+  const state = engine.createInitialState();
+  engine.updateGame(state, { deltaTime: 0.5 });
+  assert.equal(state.enemies[0][0].walkPhase, 4.8);
+});

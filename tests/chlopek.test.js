@@ -25,5 +25,12 @@ test('silnik aktualizuje fazę animacji podczas ruchu', () => {
   state.player.onGround = true;
   engine.updateGame(state, { right: true });
   assert.equal(state.player.moving, true);
-  assert.equal(state.player.walkPhase, 0.18);
+  assert.ok(Math.abs(state.player.walkPhase - 0.18) < 1e-10);
+});
+
+test('fazę animacji Chłopka można odnieść do czasu', () => {
+  const state = engine.createInitialState();
+  state.player.onGround = true;
+  engine.updateGame(state, { right: true, deltaTime: 0.5 });
+  assert.equal(state.player.walkPhase, 5.4);
 });
