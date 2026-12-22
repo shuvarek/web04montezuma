@@ -1,10 +1,10 @@
 # Skarb Świątyni
 
-Oryginalna przeglądarkowa gra platformowa w HTML, CSS, JavaScript i SVG, inspirowana przygodowymi grami z dawnych komputerów. Gra nie używa zewnętrznych zależności ani plików graficznych.
+Oryginalna przeglądarkowa gra przygodowa w HTML, CSS, JavaScript i SVG, inspirowana przygodowymi grami z dawnych komputerów. Gra nie używa zewnętrznych zależności ani plików graficznych.
 
 ## Rozgrywka
 
-Przejdź przez trzy komnaty. Zbieraj klucze i skarby, odblokowuj drzwi, unikaj przeciwników i korzystaj z drabin. Wyjście z pokoju aktywuje się po zebraniu wszystkich skarbów w tym pokoju. Kontakt z przeciwnikiem lub upadek kosztuje życie.
+Eksploruj sześć połączonych komnat piramidy. Przejścia prowadzą w różne strony; część wymaga skarbów lub odkrycia sekretu. Wykonuj zadania: znajdź trzy skarby, odkryj sekretną komnatę i odzyskaj serce piramidy. Mapa pokazuje odwiedzone komnaty, a `E` służy do odkrywania sekretów. Kontakt z przeciwnikiem lub upadek kosztuje życie.
 
 ## Postać
 
@@ -15,7 +15,7 @@ Chłopek jest zaadaptowany z [repozytorium web03animacja](https://github.com/shu
 - `A`/`D` lub strzałki w lewo i w prawo — ruch.
 - `W`, strzałka w górę lub `Spacja` — skok; na drabinie także wejście w górę.
 - `S` lub strzałka w dół — zejście z drabiny.
-- `E` lub `Enter` — odblokowanie drzwi obok postaci.
+- `E` lub `Enter` — interakcja i odkrywanie sekretów. Drzwi otwierają się automatycznie po podejściu z kluczem.
 - Na urządzeniach dotykowych dostępne są przyciski sterowania.
 
 ## Uruchomienie lokalne

@@ -10,6 +10,8 @@
   const hudKeys = document.getElementById('hud-keys');
   const hudLives = document.getElementById('hud-lives');
   const hudTreasures = document.getElementById('hud-treasures');
+  const mapNodes = document.getElementById('map-nodes');
+  const questList = document.getElementById('quest-list');
   const message = document.getElementById('message');
   const overlay = document.getElementById('overlay');
   const overlayTitle = document.getElementById('overlay-title');
@@ -20,6 +22,8 @@
   let state = engine.createInitialState();
   let renderedRoomIndex = -1;
   let lastFrameTime = null;
+  let renderedMapKey = '';
+  let renderedQuestKey = '';
 
   function svgElement(tag, attributes, parent = layer) {
     const element = document.createElementNS(svgNamespace, tag);
@@ -179,12 +183,85 @@
     });
   }
 
+  function drawPassage(passage) {
+    const locked = engine.isPassageLocked(state, passage);
+    drawRect(passage, locked ? '#6c7280' : '#70d6a5', '#d9f6ff', 5);
+    if (locked) {
+      svgElement('circle', {
+        cx: passage.x + passage.w / 2,
+        cy: passage.y + passage.h / 2,
+        r: 8,
+        fill: '#ffd166'
+      });
+      return;
+    }
+    svgElement('text', {
+      x: passage.x + passage.w / 2,
+      y: passage.y - 10,
+      'text-anchor': 'middle',
+      fill: '#fff4d6',
+      'font-size': 12,
+      'font-family': 'system-ui, sans-serif'
+    }).textContent = passage.label;
+  }
+
+  function drawSecret(secret, found) {
+    if (found) {
+      drawRect(secret, '#120d16', '#70d6a5', 4);
+      svgElement('text', {
+        x: secret.x + secret.w / 2,
+        y: secret.y - 10,
+        'text-anchor': 'middle',
+        fill: '#70d6a5',
+        'font-size': 12,
+        'font-family': 'system-ui, sans-serif'
+      }).textContent = 'SEKRET';
+      return;
+    }
+    drawRect(secret, '#3b2b35', '#d09a55', 4);
+    svgElement('path', {
+      d: `M${secret.x + 8} ${secret.y + 8} L${secret.x + 20} ${secret.y + 24} L${secret.x + 12} ${secret.y + 40} L${secret.x + 28} ${secret.y + 52}`,
+      stroke: '#d09a55',
+      'stroke-width': 3,
+      fill: 'none'
+    });
+  }
+
   function drawEnemy(enemy) {
     window.EnemyRenderer.draw(layer, enemy);
   }
 
   function drawPlayer(player) {
     window.ChlopekRenderer.draw(layer, player);
+  }
+
+  function renderMap() {
+    const key = `${state.roomIndex}:${state.visitedRooms.join('')}`;
+    if (key === renderedMapKey) return;
+    renderedMapKey = key;
+    mapNodes.replaceChildren();
+    engine.rooms.forEach((room, index) => {
+      const node = document.createElement('span');
+      const secretHidden = index === 4 && !state.visitedRooms[index];
+      node.className = `map-node${state.visitedRooms[index] ? ' visited' : ''}${index === state.roomIndex ? ' current' : ''}${secretHidden ? ' secret' : ''}`;
+      node.textContent = secretHidden ? '?' : String(index + 1);
+      node.title = secretHidden ? 'Nieodkryta komnata' : room.name;
+      node.setAttribute('aria-label', node.title);
+      mapNodes.appendChild(node);
+    });
+  }
+
+  function renderQuests() {
+    const key = state.quests.map(quest => quest.completed).join('');
+    if (key === renderedQuestKey) return;
+    renderedQuestKey = key;
+    questList.replaceChildren();
+    state.quests.forEach(quest => {
+      const item = document.createElement('li');
+      item.textContent = `${quest.completed ? '✓' : '○'} ${quest.title}`;
+      if (quest.completed) item.className = 'completed';
+      questList.appendChild(item);
+    });
   }
 
   function renderStaticRoom(room, roomIndex) {
@@ -211,15 +288,8 @@
     });
     for (const enemy of state.enemies[roomIndex]) drawEnemy(enemy);
     const remaining = engine.getRemainingTreasures(state);
-    drawRect(room.exit, remaining === 0 ? '#70d6a5' : '#6c7280', '#d9f6ff', 5);
-    svgElement('text', {
-      x: room.exit.x + room.exit.w / 2,
-      y: room.exit.y - 10,
-      'text-anchor': 'middle',
-      fill: '#fff4d6',
-      'font-size': 14,
-      'font-family': 'system-ui, sans-serif'
-    }).textContent = 'WYJŚCIE';
+    room.passages.forEach(passage => drawPassage(passage));
+    room.secrets.forEach((secret, index) => drawSecret(secret, state.secretsFound[roomIndex][index]));
     drawPlayer(state.player);
 
     hudRoom.textContent = `${roomIndex + 1}/${engine.rooms.length}: ${room.name}`;
@@ -228,6 +298,8 @@
     hudLives.textContent = `Życia: ${state.lives}`;
     hudTreasures.textContent = `Skarby: ${room.treasures.length - remaining}/${room.treasures.length}`;
     message.textContent = state.message;
+    renderMap();
+    renderQuests();
 
     if (state.status === 'playing') {
       overlay.hidden = true;
