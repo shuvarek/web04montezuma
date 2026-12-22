@@ -3,63 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Skarb Świątyni — gra przygodowa o eksploracji piramidy, zadaniach i sekretnej komnacie.">
-  <title>Skarb Świątyni</title>
+  <meta name="description" content="Chłopek — prototyp długiego, przesuwanego korytarza w piramidzie.">
+  <title>Chłopek — długi korytarz</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="engine.js" defer></script>
   <script src="chlopek.js" defer></script>
-  <script src="enemy.js" defer></script>
-  <script src="game.js" defer></script>
+  <script src="corridor.js" defer></script>
+  <script src="corridor-game.js" defer></script>
 </head>
 <body>
   <main>
     <header>
-      <p class="eyebrow">Przygodowa gra w piramidzie</p>
-      <h1>Skarb Świątyni</h1>
-      <p>Eksploruj połączone komnaty, wykonuj zadania i odkrywaj sekrety.</p>
+      <p class="eyebrow">Prototyp — długi korytarz</p>
+      <h1>Chłopek w piramidzie</h1>
+      <p>Idź w lewo i w prawo. Tło przesuwa się razem z tobą.</p>
     </header>
     <section class="hud" aria-label="Stan gry">
-      <span id="hud-room">1/6: Przedsionek</span>
-      <span id="hud-score">Punkty: 0</span>
-      <span id="hud-keys">Klucze: 0</span>
-      <span id="hud-lives">Życia: 3</span>
-      <span id="hud-treasures">Skarby: 0/1</span>
+      <span id="hud-distance">Długość: 12 m</span>
+      <span>Chłopek: 2× większy</span>
     </section>
     <div class="game-shell">
-      <svg id="game" viewBox="0 0 960 540" role="img" aria-label="Plansza gry Skarb Świątyni">
-        <g id="static-layer"></g>
-        <g id="room-layer"></g>
+      <svg id="game" viewBox="0 0 960 540" role="img" aria-label="Długi korytarz z Chłopkiem">
+        <defs>
+          <pattern id="brick-pattern" width="88" height="44" patternUnits="userSpaceOnUse">
+            <rect width="88" height="44" fill="#120d16"/>
+            <rect x="2" y="2" width="84" height="40" rx="3" fill="#6f4b35" opacity=".32"/>
+            <rect x="2" y="2" width="84" height="40" rx="3" fill="none" stroke="#120d16" stroke-width="2" opacity=".85"/>
+          </pattern>
+        </defs>
+        <g id="world-layer"></g>
+        <g id="player-layer"></g>
       </svg>
-      <div id="overlay" class="overlay" hidden>
-        <div>
-          <h2 id="overlay-title"></h2>
-          <p id="overlay-text"></p>
-          <button id="restart" type="button">Zagraj ponownie</button>
-        </div>
-      </div>
     </div>
-    <p id="message" class="message" aria-live="polite"></p>
-    <section class="panels" aria-label="Mapa i zadania">
-      <div>
-        <h2>Mapa piramidy</h2>
-        <div id="map-nodes"></div>
-      </div>
-      <div>
-        <h2>Zadania</h2>
-        <ul id="quest-list"></ul>
-      </div>
-    </section>
+    <p id="message" class="message" aria-live="polite">Użyj klawiszy A/D lub strzałek w lewo i w prawo.</p>
     <section class="instructions" aria-label="Sterowanie">
-      <p><strong>Klawiatura:</strong> <kbd>A</kbd>/<kbd>D</kbd> lub strzałki — ruch, <kbd>W</kbd>/<kbd>Spacja</kbd> — skok i wejście na drabinę, <kbd>S</kbd>/strzałka w dół — zejście, <kbd>E</kbd> — interakcja i odkrywanie sekretów.</p>
-      <p>Przejścia prowadzą do innych komnat. Zamknięte przejścia wymagają skarbów lub odkrycia sekretu. Kontakt z przeciwnikiem kosztuje życie.</p>
+      <p><strong>Klawiatura:</strong> <kbd>A</kbd>/<kbd>D</kbd> lub strzałki w lewo i w prawo — chodzenie. Kamera przesuwa tło wraz z Chłopkiem.</p>
+      <p>Na urządzeniach dotykowych dostępne są przyciski kierunku.</p>
     </section>
     <section class="touch-controls" aria-label="Sterowanie dotykowe">
       <button type="button" data-control="touch-left" aria-label="W lewo">←</button>
       <button type="button" data-control="touch-right" aria-label="W prawo">→</button>
-      <button type="button" data-control="touch-up" aria-label="W górę">↑</button>
-      <button type="button" data-control="touch-down" aria-label="W dół">↓</button>
-      <button type="button" data-control="touch-jump">Skok</button>
-      <button type="button" data-control="touch-action">Akcja</button>
     </section>
   </main>
 </body>

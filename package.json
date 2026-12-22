@@ -2,9 +2,9 @@
   "name": "skarb-swiatyni",
   "version": "1.0.0",
   "private": true,
-  "description": "Oryginalna przeglądarkowa gra platformowa w SVG",
+  "description": "Chłopek — prototyp długiego, przesuwanego korytarza w SVG",
   "scripts": {
-    "check": "node --check engine.js && node --check chlopek.js && node --check enemy.js && node --check game.js",
-    "test": "node --test tests/engine.test.js tests/chlopek.test.js tests/doors.test.js tests/enemy.test.js"
+    "check": "node --check engine.js && node --check chlopek.js && node --check enemy.js && node --check game.js && node --check corridor.js && node --check corridor-game.js",
+    "test": "node --test tests/engine.test.js tests/chlopek.test.js tests/doors.test.js tests/enemy.test.js tests/corridor.test.js"
   }
 }

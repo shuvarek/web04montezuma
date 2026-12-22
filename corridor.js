@@ -1,0 +1,63 @@
+(() => {
+  'use strict';
+
+  const WORLD_WIDTH = 6000;
+  const VIEW_WIDTH = 960;
+  const VIEW_HEIGHT = 540;
+  const GROUND_Y = 500;
+  const PLAYER_WIDTH = 60;
+  const PLAYER_HEIGHT = 84;
+  const WALK_SPEED = 240;
+
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function createInitialState() {
+    return {
+      player: {
+        x: 120,
+        y: GROUND_Y - PLAYER_HEIGHT,
+        w: PLAYER_WIDTH,
+        h: PLAYER_HEIGHT,
+        facing: 1,
+        walkPhase: 0,
+        moving: false,
+        onGround: true,
+        climbing: false
+      },
+      cameraX: 0
+    };
+  }
+
+  function update(state, input = {}) {
+    const deltaTime = input.deltaTime || 1 / 60;
+    const direction = (input.right ? 1 : 0) - (input.left ? 1 : 0);
+    const player = state.player;
+    player.moving = direction !== 0;
+    if (direction !== 0) {
+      player.facing = direction;
+      player.x += direction * WALK_SPEED * deltaTime;
+      player.walkPhase = (player.walkPhase + deltaTime * 10.8) % (Math.PI * 2);
+    }
+    player.x = clamp(player.x, 0, WORLD_WIDTH - player.w);
+    state.cameraX = clamp(player.x - 360, 0, WORLD_WIDTH - VIEW_WIDTH);
+    return state;
+  }
+
+  const api = {
+    WORLD_WIDTH,
+    VIEW_WIDTH,
+    VIEW_HEIGHT,
+    GROUND_Y,
+    PLAYER_WIDTH,
+    PLAYER_HEIGHT,
+    WALK_SPEED,
+    clamp,
+    createInitialState,
+    update
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (typeof window !== 'undefined') window.CorridorEngine = api;
+})();

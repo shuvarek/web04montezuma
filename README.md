@@ -1,22 +1,12 @@
-# Skarb Świątyni
+# Chłopek — długi korytarz
 
-Oryginalna przeglądarkowa gra przygodowa w HTML, CSS, JavaScript i SVG, inspirowana przygodowymi grami z dawnych komputerów. Gra nie używa zewnętrznych zależności ani plików graficznych.
-
-## Rozgrywka
-
-Eksploruj sześć połączonych komnat piramidy. Przejścia prowadzą w różne strony; część wymaga skarbów lub odkrycia sekretu. Wykonuj zadania: znajdź trzy skarby, odkryj sekretną komnatę i odzyskaj serce piramidy. Mapa pokazuje odwiedzone komnaty, a `E` służy do odkrywania sekretów. Kontakt z przeciwnikiem lub upadek kosztuje życie.
-
-## Postać
-
-Chłopek jest zaadaptowany z [repozytorium web03animacja](https://github.com/shuvarek/web03animacja) i renderowany jako SVG w `chlopek.js`, z animacją chodzenia, skoku i wspinaczki. Przeciwnicy są animowanymi strażnikami renderowanymi w `enemy.js`. Akcja toczy się w zamkniętych komnatach piramidy.
+Nowy prototyp przeglądarkowej gry w HTML, CSS, JavaScript i SVG. Chłopek jest dwa razy większy niż w poprzedniej wersji, a długi korytarz piramidy przesuwa się wraz z jego ruchem. Na razie nie ma przeciwników.
 
 ## Sterowanie
 
-- `A`/`D` lub strzałki w lewo i w prawo — ruch.
-- `W`, strzałka w górę lub `Spacja` — skok; na drabinie także wejście w górę.
-- `S` lub strzałka w dół — zejście z drabiny.
-- `E` lub `Enter` — interakcja i odkrywanie sekretów. Drzwi otwierają się automatycznie po podejściu z kluczem.
-- Na urządzeniach dotykowych dostępne są przyciski sterowania.
+- `A`/`D` lub strzałki w lewo i w prawo — chodzenie.
+- Na urządzeniach dotykowych dostępne są przyciski kierunku.
+- Kamera przesuwa tło, dzięki czemu Chłopek może przejść przez długi korytarz.
 
 ## Uruchomienie lokalne
 
