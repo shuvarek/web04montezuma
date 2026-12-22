@@ -1,10 +1,14 @@
 # Skarb Świątyni
 
-Oryginalna przeglądarkowa gra platformowa w HTML, CSS, JavaScript i SVG, inspirowana przygodowymi grami z dawnych komputerów. Gra nie używa zewnętrznych zależności ani zasobów graficznych.
+Oryginalna przeglądarkowa gra platformowa w HTML, CSS, JavaScript i SVG, inspirowana przygodowymi grami z dawnych komputerów. Gra nie używa zewnętrznych zależności ani plików graficznych.
 
 ## Rozgrywka
 
 Przejdź przez trzy komnaty. Zbieraj klucze i skarby, odblokowuj drzwi, unikaj przeciwników i korzystaj z drabin. Wyjście z pokoju aktywuje się po zebraniu wszystkich skarbów w tym pokoju. Kontakt z przeciwnikiem lub upadek kosztuje życie.
+
+## Postać
+
+Chłopek jest zaadaptowany z [repozytorium web03animacja](https://github.com/shuvarek/web03animacja) i renderowany jako SVG w `chlopek.js`, z animacją chodzenia, skoku i wspinaczki.
 
 ## Sterowanie
 
