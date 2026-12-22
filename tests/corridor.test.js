@@ -38,13 +38,18 @@ test('animacja chodu zależy od upływu czasu', () => {
   assert.equal(state.player.walkPhase, 5.4);
 });
 
-test('skok unosi Chłopka i pozwala wylądować', () => {
+test('skok unosi Chłopka, a cień się zmniejsza i pozwala wylądować', () => {
   const state = corridor.createInitialState();
   const groundY = state.player.y;
+  assert.equal(corridor.getJumpHeight(state), 0);
+  assert.equal(corridor.getShadowScale(state), 1);
   corridor.update(state, { jumpPressed: true, deltaTime: 1 / 60 });
   assert.equal(state.player.onGround, false);
   assert.ok(state.player.y < groundY);
+  assert.ok(corridor.getJumpHeight(state) > 0);
+  assert.ok(corridor.getShadowScale(state) < 1);
   for (let frame = 0; frame < 120; frame += 1) corridor.update(state, { deltaTime: 1 / 60 });
   assert.equal(state.player.onGround, true);
-  assert.equal(state.player.y, corridor.GROUND_Y - state.player.h);
+  assert.equal(state.player.y, corridor.GROUND_Y + corridor.PLAYER_FOOT_OFFSET - state.player.h);
+  assert.equal(corridor.getShadowScale(state), 1);
 });

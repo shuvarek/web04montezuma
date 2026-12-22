@@ -7,6 +7,7 @@
   const GROUND_Y = 500;
   const PLAYER_WIDTH = 60;
   const PLAYER_HEIGHT = 84;
+  const PLAYER_FOOT_OFFSET = 6;
   const WALK_SPEED = 240;
   const GRAVITY = 1800;
   const JUMP_SPEED = 650;
@@ -15,11 +16,19 @@
     return Math.max(min, Math.min(max, value));
   }
 
+  function getJumpHeight(state) {
+    return Math.max(0, GROUND_Y + PLAYER_FOOT_OFFSET - (state.player.y + state.player.h));
+  }
+
+  function getShadowScale(state) {
+    return Math.max(0.35, 1 - getJumpHeight(state) / 200);
+  }
+
   function createInitialState() {
     return {
       player: {
         x: 120,
-        y: GROUND_Y - PLAYER_HEIGHT,
+        y: GROUND_Y + PLAYER_FOOT_OFFSET - PLAYER_HEIGHT,
         w: PLAYER_WIDTH,
         h: PLAYER_HEIGHT,
         facing: 1,
@@ -44,8 +53,8 @@
     if (!player.onGround) {
       player.y += player.vy * deltaTime;
       player.vy += GRAVITY * deltaTime;
-      if (player.y + player.h >= GROUND_Y && player.vy > 0) {
-        player.y = GROUND_Y - player.h;
+      if (player.y + player.h >= GROUND_Y + PLAYER_FOOT_OFFSET && player.vy > 0) {
+        player.y = GROUND_Y + PLAYER_FOOT_OFFSET - player.h;
         player.vy = 0;
         player.onGround = true;
       }
@@ -68,10 +77,13 @@
     GROUND_Y,
     PLAYER_WIDTH,
     PLAYER_HEIGHT,
+    PLAYER_FOOT_OFFSET,
     WALK_SPEED,
     GRAVITY,
     JUMP_SPEED,
     clamp,
+    getJumpHeight,
+    getShadowScale,
     createInitialState,
     update
   };

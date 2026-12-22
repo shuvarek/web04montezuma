@@ -5,6 +5,7 @@
   const svgNamespace = 'http://www.w3.org/2000/svg';
   const worldLayer = document.getElementById('world-layer');
   const playerLayer = document.getElementById('player-layer');
+  const shadowLayer = document.getElementById('shadow-layer');
   const distance = document.getElementById('hud-distance');
   const pressed = new Set();
   const justPressed = new Set();
@@ -106,6 +107,19 @@
     button.addEventListener('pointercancel', release);
   });
 
+  function renderShadow() {
+    shadowLayer.replaceChildren();
+    const scale = engine.getShadowScale(state);
+    element('ellipse', {
+      cx: state.player.x + state.player.w / 2,
+      cy: engine.GROUND_Y + 8,
+      rx: 30 * scale,
+      ry: 5 * scale,
+      fill: '#000000',
+      opacity: scale
+    }, shadowLayer);
+  }
+
   function frame(now) {
     const deltaTime = lastFrameTime === null ? 1 / 60 : Math.min((now - lastFrameTime) / 1000, 0.05);
     lastFrameTime = now;
@@ -117,9 +131,11 @@
     });
     const transform = `translate(${-state.cameraX} 0)`;
     worldLayer.setAttribute('transform', transform);
+    shadowLayer.setAttribute('transform', transform);
     playerLayer.setAttribute('transform', transform);
     playerLayer.replaceChildren();
     window.ChlopekRenderer.draw(playerLayer, state.player);
+    renderShadow();
     distance.textContent = `Długość: ${Math.floor(state.player.x / 10)} m`;
     justPressed.clear();
     requestAnimationFrame(frame);
@@ -127,6 +143,7 @@
 
   buildWorld();
   window.ChlopekRenderer.draw(playerLayer, state.player);
+  renderShadow();
   distance.textContent = `Długość: ${Math.floor(state.player.x / 10)} m`;
   requestAnimationFrame(frame);
 })();

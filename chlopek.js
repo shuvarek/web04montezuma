@@ -53,14 +53,6 @@
     const outer = element('g', {
       transform: `translate(${player.x + player.w / 2} ${player.y + player.h}) scale(${facing * scale} ${scale})`
     }, parent);
-    element('ellipse', {
-      cx: 0,
-      cy: 2,
-      rx: 30,
-      ry: 5,
-      fill: '#000000',
-      opacity: player.onGround ? 0.35 : 0.15
-    }, outer);
     const character = element('g', {
       transform: `translate(0 ${-32 - pose.bob})`
     }, outer);
