@@ -48,7 +48,7 @@
 
   function draw(parent, player) {
     const pose = poseFor(player);
-    const scale = player.h / 96;
+    const scale = player.h / 64;
     const facing = player.facing || 1;
     const outer = element('g', {
       transform: `translate(${player.x + player.w / 2} ${player.y + player.h}) scale(${facing * scale} ${scale})`

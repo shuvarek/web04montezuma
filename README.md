@@ -8,7 +8,7 @@ Przejdź przez trzy komnaty. Zbieraj klucze i skarby, odblokowuj drzwi, unikaj p
 
 ## Postać
 
-Chłopek jest zaadaptowany z [repozytorium web03animacja](https://github.com/shuvarek/web03animacja) i renderowany jako SVG w `chlopek.js`, z animacją chodzenia, skoku i wspinaczki.
+Chłopek jest zaadaptowany z [repozytorium web03animacja](https://github.com/shuvarek/web03animacja) i renderowany jako SVG w `chlopek.js`, z animacją chodzenia, skoku i wspinaczki. Przeciwnicy są animowanymi strażnikami renderowanymi w `enemy.js`. Akcja toczy się w zamkniętych komnatach piramidy.
 
 ## Sterowanie
 

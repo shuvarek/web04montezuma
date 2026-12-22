@@ -137,7 +137,7 @@
       collectedKeys: rooms.map(room => room.keys.map(() => false)),
       collectedTreasures: rooms.map(room => room.treasures.map(() => false)),
       unlockedDoors: rooms.map(room => room.doors.map(() => false)),
-      enemies: rooms.map(room => room.enemies.map(enemy => ({ ...enemy }))),
+      enemies: rooms.map(room => room.enemies.map(enemy => ({ ...enemy, walkPhase: 0 }))),
       status: 'playing',
       message: rooms[0].name
     };
@@ -159,7 +159,7 @@
   }
 
   function resetEnemies(state, roomIndex) {
-    state.enemies[roomIndex] = rooms[roomIndex].enemies.map(enemy => ({ ...enemy }));
+    state.enemies[roomIndex] = rooms[roomIndex].enemies.map(enemy => ({ ...enemy, walkPhase: 0 }));
   }
 
   function loadRoom(state, roomIndex) {
@@ -186,7 +186,7 @@
     const room = rooms[roomIndex];
     const doorIndex = room.doors.findIndex((door, index) => {
       if (state.unlockedDoors[roomIndex][index]) return false;
-      const interactionArea = { x: door.x - 14, y: door.y, w: door.w + 28, h: door.h };
+      const interactionArea = { x: door.x - 28, y: door.y, w: door.w + 56, h: door.h };
       return overlaps(state.player, interactionArea);
     });
     if (doorIndex === -1) return false;
@@ -207,7 +207,7 @@
     const room = rooms[roomIndex];
     const player = state.player;
 
-    if (input.actionPressed) tryUnlockDoor(state);
+    tryUnlockDoor(state);
 
     const previousX = player.x;
     const direction = (input.right ? 1 : 0) - (input.left ? 1 : 0);
@@ -282,6 +282,7 @@
     });
 
     state.enemies[roomIndex].forEach(enemy => {
+      enemy.walkPhase = (enemy.walkPhase || 0) + 0.16;
       enemy.x += enemy.speed * enemy.direction;
       if (enemy.x < enemy.minX) {
         enemy.x = enemy.minX;

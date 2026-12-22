@@ -4,7 +4,7 @@
   "private": true,
   "description": "Oryginalna przeglądarkowa gra platformowa w SVG",
   "scripts": {
-    "check": "node --check engine.js && node --check chlopek.js && node --check game.js",
-    "test": "node --test tests/engine.test.js tests/chlopek.test.js"
+    "check": "node --check engine.js && node --check chlopek.js && node --check enemy.js && node --check game.js",
+    "test": "node --test tests/engine.test.js tests/chlopek.test.js tests/doors.test.js tests/enemy.test.js"
   }
 }

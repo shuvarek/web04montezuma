@@ -40,22 +40,49 @@
 
   function drawBackground(room, roomIndex) {
     drawRect({ x: 0, y: 0, w: engine.VIEW_WIDTH, h: engine.VIEW_HEIGHT }, room.background);
-    for (let index = 0; index < 18; index += 1) {
-      svgElement('circle', {
-        cx: (index * 83 + roomIndex * 41) % 940,
-        cy: 35 + (index * 47) % 190,
-        r: 2 + index % 3,
-        fill: '#ffffff',
-        opacity: 0.12
+    for (let row = 0; row < 11; row += 1) {
+      const y = 28 + row * 44;
+      const offset = row % 2 === 0 ? 0 : -44;
+      for (let x = offset; x < engine.VIEW_WIDTH; x += 88) {
+        svgElement('rect', {
+          x,
+          y,
+          width: 84,
+          height: 40,
+          rx: 3,
+          fill: row % 2 === 0 ? '#ffffff' : '#000000',
+          opacity: 0.025
+        });
+        svgElement('rect', {
+          x,
+          y,
+          width: 84,
+          height: 40,
+          rx: 3,
+          fill: 'none',
+          stroke: '#d8c9a8',
+          'stroke-width': 1,
+          opacity: 0.08
+        });
+      }
+    }
+    drawRect({ x: 0, y: 0, w: engine.VIEW_WIDTH, h: 26 }, '#120d16');
+    svgElement('path', {
+      d: 'M0 26 L480 112 L960 26 L960 0 L0 0 Z',
+      fill: '#120d16',
+      opacity: 0.95
+    });
+    drawRect({ x: 0, y: 0, w: 24, h: engine.VIEW_HEIGHT }, '#171019');
+    drawRect({ x: engine.VIEW_WIDTH - 24, y: 0, w: 24, h: engine.VIEW_HEIGHT }, '#171019');
+    for (const x of [48, 888]) {
+      svgElement('circle', { cx: x, cy: 130, r: 34, fill: '#f4c95d', opacity: 0.08 });
+      svgElement('rect', { x: x - 4, y: 142, width: 8, height: 34, rx: 3, fill: '#6f4b35' });
+      svgElement('path', {
+        d: `M${x} 112 C${x - 14} 128 ${x - 10} 142 ${x} 146 C${x + 10} 142 ${x + 14} 128 ${x} 112 Z`,
+        fill: roomIndex === 1 ? '#70d6ff' : '#ffd166',
+        opacity: 0.9
       });
     }
-    svgElement('circle', {
-      cx: 820 - roomIndex * 90,
-      cy: 90,
-      r: 42,
-      fill: roomIndex === 1 ? '#d9f6ff' : '#f4c95d',
-      opacity: 0.65
-    });
   }
 
   function drawLadder(ladder) {
@@ -116,17 +143,7 @@
 
   function drawDoor(door, unlocked) {
     if (unlocked) {
-      svgElement('rect', {
-        x: door.x,
-        y: door.y,
-        width: door.w,
-        height: door.h,
-        fill: '#70d6a5',
-        opacity: 0.12,
-        stroke: '#70d6a5',
-        'stroke-width': 2,
-        'stroke-dasharray': '7 7'
-      });
+      drawRect(door, '#120d16', '#70d6a5', 4);
       return;
     }
     drawRect(door, '#5b3a29', '#d09a55', 4);
@@ -157,25 +174,7 @@
   }
 
   function drawEnemy(enemy) {
-    const group = svgElement('g', {});
-    svgElement('rect', {
-      x: enemy.x,
-      y: enemy.y,
-      width: enemy.w,
-      height: enemy.h,
-      rx: 9,
-      fill: '#ef6461',
-      stroke: '#ffb4a2',
-      'stroke-width': 2
-    }, group);
-    const eyeX = enemy.direction > 0 ? enemy.x + enemy.w - 10 : enemy.x + 10;
-    svgElement('circle', { cx: eyeX, cy: enemy.y + 12, r: 5, fill: '#fff4d6' }, group);
-    svgElement('circle', { cx: eyeX + enemy.direction * 2, cy: enemy.y + 12, r: 2, fill: '#241a2e' }, group);
-    svgElement('path', {
-      d: `M ${enemy.x + 7} ${enemy.y + enemy.h - 8} L ${enemy.x + enemy.w - 7} ${enemy.y + enemy.h - 8}`,
-      stroke: '#7f1d1d',
-      'stroke-width': 3
-    }, group);
+    window.EnemyRenderer.draw(layer, enemy);
   }
 
   function drawPlayer(player) {
