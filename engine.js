@@ -127,7 +127,9 @@
         vy: 0,
         onGround: false,
         climbing: false,
-        facing: 1
+        facing: 1,
+        walkPhase: 0,
+        moving: false
       },
       lives: 3,
       score: 0,
@@ -152,6 +154,8 @@
     state.player.vy = 0;
     state.player.onGround = false;
     state.player.climbing = false;
+    state.player.walkPhase = 0;
+    state.player.moving = false;
   }
 
   function resetEnemies(state, roomIndex) {
@@ -219,6 +223,8 @@
     const ladder = room.ladders.find(item => overlaps(player, item));
     if (!ladder) player.climbing = false;
     if (ladder && (input.up || input.down)) player.climbing = true;
+    player.moving = direction !== 0 || (player.climbing && (input.up || input.down));
+    if (player.moving) player.walkPhase = (player.walkPhase + 0.18) % (Math.PI * 2);
 
     const previousBottom = player.y + player.h;
     if (player.climbing) {

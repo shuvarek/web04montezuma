@@ -179,27 +179,7 @@
   }
 
   function drawPlayer(player) {
-    const group = svgElement('g', {});
-    svgElement('rect', {
-      x: player.x,
-      y: player.y,
-      width: player.w,
-      height: player.h,
-      rx: 7,
-      fill: player.climbing ? '#a7f3d0' : '#70d6ff',
-      stroke: '#d9f6ff',
-      'stroke-width': 3
-    }, group);
-    const eyeX = player.facing > 0 ? player.x + player.w - 9 : player.x + 9;
-    svgElement('circle', { cx: eyeX, cy: player.y + 12, r: 4, fill: '#17121f' }, group);
-    svgElement('rect', {
-      x: player.x + 5,
-      y: player.y + player.h - 10,
-      width: player.w - 10,
-      height: 4,
-      rx: 2,
-      fill: '#277da1'
-    }, group);
+    window.ChlopekRenderer.draw(layer, player);
   }
 
   function render() {
