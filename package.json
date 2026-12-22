@@ -1,0 +1,10 @@
+{
+  "name": "skarb-swiatyni",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Oryginalna przeglądarkowa gra platformowa w SVG",
+  "scripts": {
+    "check": "node --check engine.js && node --check game.js",
+    "test": "node --test tests/engine.test.js"
+  }
+}

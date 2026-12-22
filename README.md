@@ -1,10 +1,31 @@
 # Skarb Świątyni
 
-Mały prototyp oryginalnej gry platformowej w HTML, CSS, JavaScript i SVG, inspirowanej przygodowymi grami z dawnych komputerów.
+Oryginalna przeglądarkowa gra platformowa w HTML, CSS, JavaScript i SVG, inspirowana przygodowymi grami z dawnych komputerów. Gra nie używa zewnętrznych zależności ani zasobów graficznych.
 
-## Uruchomienie
+## Rozgrywka
 
-Otwórz `index.html` w przeglądarce. Sterowanie: `A`/`D` lub strzałki w lewo i w prawo, `W`, `Spacja` lub strzałka w górę — skok.
+Przejdź przez trzy komnaty. Zbieraj klucze i skarby, odblokowuj drzwi, unikaj przeciwników i korzystaj z drabin. Wyjście z pokoju aktywuje się po zebraniu wszystkich skarbów w tym pokoju. Kontakt z przeciwnikiem lub upadek kosztuje życie.
+
+## Sterowanie
+
+- `A`/`D` lub strzałki w lewo i w prawo — ruch.
+- `W`, strzałka w górę lub `Spacja` — skok; na drabinie także wejście w górę.
+- `S` lub strzałka w dół — zejście z drabiny.
+- `E` lub `Enter` — odblokowanie drzwi obok postaci.
+- Na urządzeniach dotykowych dostępne są przyciski sterowania.
+
+## Uruchomienie lokalne
+
+Otwórz `index.html` w przeglądarce albo uruchom statyczny serwer HTTP w katalogu projektu.
+
+## Sprawdzenia
+
+Wymagany jest Node.js 18 lub nowszy.
+
+```sh
+npm run check
+npm test
+```
 
 ## GitHub Pages
 
