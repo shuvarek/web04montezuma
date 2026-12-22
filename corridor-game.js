@@ -116,7 +116,7 @@
       rx: 30 * scale,
       ry: 5 * scale,
       fill: '#000000',
-      opacity: scale
+      opacity: 0.45
     }, shadowLayer);
   }
 

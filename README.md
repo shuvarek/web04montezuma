@@ -1,6 +1,6 @@
 # Chłopek — długi korytarz
 
-Nowy prototyp przeglądarkowej gry w HTML, CSS, JavaScript i SVG. Chłopek jest dwa razy większy niż w poprzedniej wersji, a długi korytarz piramidy przesuwa się wraz z jego ruchem. Na razie nie ma przeciwników. Cień pozostaje na podłodze i zmniejsza się podczas skoku.
+Nowy prototyp przeglądarkowej gry w HTML, CSS, JavaScript i SVG. Chłopek jest dwa razy większy niż w poprzedniej wersji, a długi korytarz piramidy przesuwa się wraz z jego ruchem. Na razie nie ma przeciwników. Cień pozostaje na podłodze, ma czarną stałą przezroczystość i zmniejsza się podczas skoku bez rozjaśniania.
 
 ## Sterowanie
 
