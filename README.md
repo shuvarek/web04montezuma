@@ -22,6 +22,10 @@ npm run check
 npm test
 ```
 
+## Wydajność
+
+Świat jest podzielony na chunk'i szerokości ekranu. Wyświetlane są tylko chunki przecinające widok kamery.
+
 ## GitHub Pages
 
 W ustawieniach repozytorium otwórz **Settings → Pages**, wybierz **Deploy from a branch**, branch `main` i folder `/ (root)`, a następnie zapisz. Strona będzie dostępna pod adresem `https://shuvarek.github.io/web04montezuma/`.

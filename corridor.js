@@ -24,6 +24,10 @@
     return Math.max(0.35, 1 - getJumpHeight(state) / 200);
   }
 
+  function isChunkVisible(start, end, cameraX, viewWidth = VIEW_WIDTH) {
+    return start < cameraX + viewWidth && end > cameraX;
+  }
+
   function createInitialState() {
     return {
       player: {
@@ -84,6 +88,7 @@
     clamp,
     getJumpHeight,
     getShadowScale,
+    isChunkVisible,
     createInitialState,
     update
   };
