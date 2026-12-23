@@ -53,3 +53,22 @@ test('skok unosi Chłopka, a cień się zmniejsza i pozwala wylądować', () => 
   assert.equal(state.player.y, corridor.GROUND_Y + corridor.PLAYER_FOOT_OFFSET - state.player.h);
   assert.equal(corridor.getShadowScale(state), 1);
 });
+
+test('widoczność chunka zależy od pozycji kamery', () => {
+  assert.equal(corridor.isChunkVisible(0, 960, 0), true);
+  assert.equal(corridor.isChunkVisible(960, 1920, 0), false);
+  assert.equal(corridor.isChunkVisible(960, 1920, 500), true);
+  assert.equal(corridor.isChunkVisible(0, 960, 960), false);
+  assert.equal(corridor.isChunkVisible(960, 1920, 960), true);
+});
+
+test('przy szerokości ekranu widoczne są maksymalnie dwa chunki', () => {
+  for (const cameraX of [0, 500, 960, 5040]) {
+    let visible = 0;
+    for (let start = 0; start < corridor.WORLD_WIDTH; start += corridor.VIEW_WIDTH) {
+      const end = Math.min(start + corridor.VIEW_WIDTH, corridor.WORLD_WIDTH);
+      if (corridor.isChunkVisible(start, end, cameraX)) visible += 1;
+    }
+    assert.ok(visible <= 2);
+  }
+});
